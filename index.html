@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You 💜</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap');
+
+*{box-sizing:border-box}
+:root{
+  --purple:#6d4aff;
+  --purple2:#9b7bff;
+  --deep:#160b2d;
+  --card:rgba(255,255,255,.12);
+  --text:#fff;
+}
+body{
+  margin:0; min-height:100vh; overflow:hidden;
+  font-family:"DM Sans",sans-serif; color:var(--text);
+  background:
+    radial-gradient(circle at 20% 15%, #9b6dff 0, transparent 27%),
+    radial-gradient(circle at 85% 80%, #5123a5 0, transparent 30%),
+    linear-gradient(145deg,#12091f,#241044 48%,#0d0719);
+}
+.screen{
+  width:100%;height:100vh;display:flex;align-items:center;justify-content:center;
+  padding:22px; position:relative;
+}
+.glow{position:absolute;border-radius:50%;filter:blur(45px);opacity:.35;pointer-events:none}
+.g1{width:180px;height:180px;background:#c6a6ff;top:8%;left:8%}
+.g2{width:230px;height:230px;background:#713cff;bottom:5%;right:3%}
+
+.login{
+  width:min(420px,100%); min-height:650px; padding:34px 28px;
+  border:1px solid rgba(255,255,255,.18); border-radius:36px;
+  background:rgba(20,12,39,.76); backdrop-filter:blur(24px);
+  box-shadow:0 30px 80px rgba(0,0,0,.45);
+  display:flex;flex-direction:column;justify-content:space-between;
+}
+.topbar{display:flex;justify-content:space-between;align-items:center;color:#ddd}
+.status{font-size:13px;font-weight:600;letter-spacing:.3px}
+.icons{font-size:13px;opacity:.85}
+.brand{text-align:center;margin-top:10px}
+.brand .heart{
+  width:92px;height:92px;margin:auto;border-radius:28px;
+  display:grid;place-items:center;font-size:45px;
+  background:linear-gradient(145deg,#8f6cff,#5428c9);
+  box-shadow:0 18px 35px rgba(109,74,255,.38);
+}
+h1{font-size:28px;margin:22px 0 7px;letter-spacing:-.7px}
+.subtitle{margin:0;color:#c9c1d9;font-size:14px;line-height:1.55}
+.form{margin-top:28px}
+.label{font-size:13px;color:#c9c1d9;margin:0 0 9px 5px}
+.pinbox{
+  display:flex;gap:10px;justify-content:center;margin:12px 0 18px;
+}
+.dot{
+  width:14px;height:14px;border-radius:50%;
+  border:1.5px solid #aaa1b9;transition:.2s;
+}
+.dot.on{background:#fff;border-color:#fff;box-shadow:0 0 12px #bca8ff}
+input{
+  position:absolute;opacity:0;pointer-events:none;
+}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}
+.key{
+  height:58px;border:1px solid rgba(255,255,255,.11);border-radius:20px;
+  background:rgba(255,255,255,.075);color:#fff;font-size:20px;
+  cursor:pointer;transition:.15s;box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
+}
+.key:hover{background:rgba(255,255,255,.13)}
+.key:active{transform:scale(.94);background:rgba(155,123,255,.28)}
+.key small{display:block;font-size:8px;letter-spacing:1px;color:#aaa0b9;margin-top:1px}
+.enter{
+  grid-column:span 3;background:linear-gradient(135deg,#8061ff,#5a32d5);
+  font-size:15px;font-weight:700;height:54px;margin-top:2px;
+}
+.hint{text-align:center;font-size:11px;color:#91879f;margin-top:12px}
+.error{height:18px;text-align:center;color:#ff9fba;font-size:12px;margin-top:7px}
+
+.romance{
+  display:none;position:relative;width:min(900px,100%);height:min(760px,94vh);
+  overflow:hidden;border-radius:38px;background:rgba(24,12,45,.73);
+  border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(20px);
+  box-shadow:0 35px 100px rgba(0,0,0,.5);padding:40px;
+  text-align:center;
+}
+.romance.show{display:flex;align-items:center;justify-content:center}
+.content{
+  max-width:690px;
+  width:100%;
+  height:100%;
+  position:relative;
+  z-index:2;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+.kicker{font-size:12px;letter-spacing:4px;text-transform:uppercase;color:#c9b8ff}
+.title{
+  font-family:"Playfair Display",serif;font-size:clamp(46px,8vw,82px);
+  line-height:.98;margin:18px 0 20px;
+}
+.title span{color:#cdbdff}
+.message{font-size:17px;line-height:1.8;color:#ded7e8;margin:0 auto 28px}
+.chat-box{
+  width:min(580px,100%);
+  max-height:390px;
+  overflow-y:auto;
+  padding:5px 18px 15px;
+  margin:10px auto 18px;
+  text-align:left;
+  scrollbar-width:none;
+}
+
+.chat-box::-webkit-scrollbar{
+  display:none;
+}
+
+.chat-date{
+  text-align:center;
+  font-size:10px;
+  color:#8f849f;
+  margin:3px 0 18px;
+}
+
+.chat-message{
+  width:fit-content;
+  max-width:85%;
+  background:linear-gradient(135deg,#8061ff,#633bd8);
+  padding:11px 15px;
+  border-radius:18px 18px 5px 18px;
+  margin:9px 0 9px auto;
+  color:#fff;
+  font-size:13px;
+  line-height:1.55;
+  box-shadow:0 8px 20px rgba(0,0,0,.15);
+  animation:messageIn .5s ease forwards;
+}
+
+.chat-message.special{
+  background:rgba(255,255,255,.1);
+  border:1px solid rgba(255,255,255,.15);
+  color:#e6ddff;
+  font-family:"Playfair Display",serif;
+  font-size:18px;
+  text-align:center;
+}
+.chat-message.final{background:linear-gradient(135deg,#9b7bff,#5428c9);font-size:14px;}
+.typing{
+  width:82px;
+  padding:9px 12px;
+  background:rgba(255,255,255,.1);
+  border-radius:18px 18px 18px 5px;
+  margin-bottom:12px;
+  display:flex;
+  align-items:center;
+  gap:4px;
+}
+.typing span{
+  width:5px;
+  height:5px;
+  background:#cbbcff;
+  border-radius:50%;
+  animation:typing 1s infinite;
+}
+.typing span:nth-child(2){animation-delay:.15s;}
+.typing span:nth-child(3){animation-delay:.3s;}
+.typing small{font-size:9px;color:#aaa0b9;margin-left:3px;}
+.seen{text-align:right;font-size:9px;color:#8f849f;margin-top:4px;}
+.hidden{display:none;}
+
+@keyframes messageIn{
+  from{
+    opacity:0;
+    transform:translateY(12px) scale(.97);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0) scale(1);
+  }
+}
+
+@keyframes typing{
+  0%,60%,100%{
+    transform:translateY(0);
+    opacity:.4;
+  }
+  30%{
+    transform:translateY(-4px);
+    opacity:1;
+  }
+}
+.signature{font-family:"Playfair Display",serif;font-size:25px;color:#fff}
+.forever{
+  display:inline-flex;align-items:center;gap:8px;margin-top:26px;padding:12px 19px;
+  border:1px solid rgba(255,255,255,.18);border-radius:999px;color:#ddd;
+  background:rgba(255,255,255,.07);font-size:13px
+}
+.back{position:absolute;right:22px;top:20px;border:0;background:none;color:#aaa0b9;cursor:pointer}
+.float{position:absolute;animation:float 7s ease-in-out infinite;opacity:.65}
+.f1{font-size:30px;left:7%;top:15%}.f2{font-size:20px;right:9%;top:25%;animation-delay:1s}
+.f3{font-size:27px;left:14%;bottom:14%;animation-delay:2s}.f4{font-size:22px;right:12%;bottom:17%;animation-delay:3s}
+@keyframes float{50%{transform:translateY(-20px) rotate(8deg)}}
+.burst{position:fixed;pointer-events:none;font-size:20px;animation:burst 1.7s forwards}
+@keyframes burst{0%{opacity:0;transform:translateY(10px) scale(.5)}20%{opacity:1}100%{opacity:0;transform:translateY(-130px) scale(1.4) rotate(25deg)}}
+@media(max-width:500px){
+ .login{min-height:610px;border-radius:30px;padding:27px 20px}
+ .romance{height:92vh;padding:25px 20px;border-radius:30px}
+ .message{font-size:15px}
+}
+
+/* NEXT BUTTON */
+.next-btn{
+  display:none;
+  margin:22px auto 0;
+  padding:13px 25px;
+  border:1px solid rgba(255,255,255,.2);
+  border-radius:999px;
+  background:linear-gradient(135deg,#8061ff,#5a32d5);
+  color:#fff;
+  font-family:"DM Sans",sans-serif;
+  font-size:13px;
+  font-weight:700;
+  cursor:pointer;
+  box-shadow:0 10px 25px rgba(109,74,255,.25);
+  transition:.2s;
+}
+
+.next-btn.show{
+  display:block;
+  animation:messageIn .6s ease forwards;
+}
+
+.next-btn:hover{
+  transform:translateY(-2px);
+  box-shadow:0 14px 30px rgba(109,74,255,.35);
+}
+
+.next-btn:active{
+  transform:scale(.96);
+}
+
+
+/* LIFE SLIDE */
+.life-slide{
+  display:none;
+  position:relative;
+  width:min(1000px,100%);
+  height:min(760px,94vh);
+  overflow:hidden;
+  border-radius:38px;
+  background:rgba(24,12,45,.73);
+  border:1px solid rgba(255,255,255,.18);
+  backdrop-filter:blur(20px);
+  box-shadow:0 35px 100px rgba(0,0,0,.5);
+  padding:38px 34px;
+}
+
+.life-slide.show{
+  display:flex;
+  flex-direction:column;
+  animation:slideIn .7s ease forwards;
+}
+
+.life-header{
+  text-align:center;
+  flex-shrink:0;
+}
+
+.life-kicker{
+  font-size:11px;
+  letter-spacing:4px;
+  text-transform:uppercase;
+  color:#c9b8ff;
+}
+
+.life-title{
+  font-family:"Playfair Display",serif;
+  font-size:clamp(36px,6vw,58px);
+  margin:10px 0 6px;
+  line-height:1;
+}
+
+.life-title span{
+  color:#cdbdff;
+}
+
+.life-subtitle{
+  color:#bfb5cf;
+  font-size:13px;
+  margin:0 0 22px;
+}
+
+.life-list{
+  flex:1;
+  overflow-y:auto;
+  padding:0 8px 20px;
+  scrollbar-width:none;
+}
+
+.life-list::-webkit-scrollbar{
+  display:none;
+}
+
+.life-section{
+  margin-bottom:25px;
+}
+
+.life-section-title{
+  position:sticky;
+  top:0;
+  z-index:3;
+  padding:10px 14px;
+  margin-bottom:11px;
+  border-radius:14px;
+  background:rgba(35,20,61,.9);
+  border:1px solid rgba(255,255,255,.1);
+  color:#e7ddff;
+  font-family:"Playfair Display",serif;
+  font-size:20px;
+  backdrop-filter:blur(15px);
+}
+
+.life-items{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:8px;
+}
+
+.life-item{
+  padding:11px 13px;
+  border-radius:14px;
+  background:rgba(255,255,255,.055);
+  border:1px solid rgba(255,255,255,.075);
+  color:#dcd4e8;
+  font-size:12px;
+  line-height:1.4;
+  transition:.2s;
+}
+
+.life-item:hover{
+  background:rgba(155,123,255,.13);
+  border-color:rgba(203,189,255,.2);
+  transform:translateY(-1px);
+}
+
+.life-item strong{
+  color:#fff;
+}
+
+.life-footer{
+  flex-shrink:0;
+  text-align:center;
+  padding-top:10px;
+  color:#a79bb5;
+  font-size:11px;
+}
+
+.back-btn{
+  position:absolute;
+  left:22px;
+  top:20px;
+  border:0;
+  background:none;
+  color:#aaa0b9;
+  cursor:pointer;
+  font-size:12px;
+}
+
+@keyframes slideIn{
+  from{
+    opacity:0;
+    transform:translateX(35px) scale(.98);
+  }
+  to{
+    opacity:1;
+    transform:translateX(0) scale(1);
+  }
+}
+
+@media(max-width:600px){
+
+  .life-slide{
+    height:92vh;
+    padding:30px 17px;
+    border-radius:30px;
+  }
+
+  .life-items{
+    grid-template-columns:1fr;
+  }
+
+  .life-section-title{
+    font-size:18px;
+  }
+
+  .life-item{
+    font-size:12px;
+  }
+
+}
+</style>
+</head>
+<body>
+<div class="screen">
+  <div class="glow g1"></div><div class="glow g2"></div>
+
+  <section class="login" id="login">
+    <div>
+      <div class="topbar">
+        <span class="status" id="clock">12:06</span>
+        <span class="icons">▮▮▮　Wi‑Fi　▣</span>
+      </div>
+
+      <div class="brand">
+        <div class="heart">💜</div>
+        <h1>A Special secret</h1>
+        <p class="subtitle">This page is only for one very special person.<br>Enter the password to unlock it.</p>
+      </div>
+
+      <div class="form">
+        <p class="label">PASSWORD</p>
+        <div class="pinbox" id="dots">
+          <i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i>
+        </div>
+        <div class="pad">
+          <button class="key" onclick="press('1')">1</button>
+          <button class="key" onclick="press('2')">2</button>
+          <button class="key" onclick="press('3')">3</button>
+          <button class="key" onclick="press('4')">4</button>
+          <button class="key" onclick="press('5')">5</button>
+          <button class="key" onclick="press('6')">6</button>
+          <button class="key" onclick="press('7')">7</button>
+          <button class="key" onclick="press('8')">8</button>
+          <button class="key" onclick="press('9')">9</button>
+          <button class="key" onclick="clearPin()">⌫</button>
+          <button class="key" onclick="press('0')">0</button>
+          <button class="key" onclick="clearPin()">C</button>
+          <button class="key enter" onclick="unlock()">UNLOCK  ♡</button>
+        </div>
+        <div class="error" id="error"></div>
+      </div>
+    </div>
+    <div class="hint">A Samsung One UI–inspired private-screen aesthetic</div>
+  </section>
+
+  <section class="romance" id="romance">
+    <button class="back" onclick="lock()">LOCK</button>
+
+    <div class="float f1">♡</div>
+    <div class="float f2">✦</div>
+    <div class="float f3">♡</div>
+    <div class="float f4">✧</div>
+
+    <div class="content">
+
+      <div class="kicker">Hubby</div>
+
+      <div class="title">
+        I have a <span>secret</span><br>
+        to tell you.
+      </div>
+
+      <!-- MESSAGE AREA -->
+      <div class="chat-box" id="chatBox">
+
+        <div class="chat-date">today · just for you 💜</div>
+
+        <div class="typing" id="typing">
+          <span></span>
+          <span></span>
+          <span></span>
+          <small>typing...</small>
+        </div>
+
+        <div class="chat-message me hidden">
+          I don't really know how to say this without making my heart
+          feel a little nervous...
+        </div>
+
+        <div class="chat-message me hidden">
+          But there's something I've wanted you to know for a while. 💜
+        </div>
+
+        <div class="chat-message me hidden">
+          I see how hard you work.
+        </div>
+
+        <div class="chat-message me hidden">
+          I see the things you do, even the little things you probably
+          think nobody notices.
+        </div>
+
+        <div class="chat-message me hidden">
+          And I hope you know that your effort doesn't go unnoticed by me.
+        </div>
+
+        <div class="chat-message me hidden">
+          You deserve so much more love, appreciation, and reassurance
+          than you probably realise.
+        </div>
+
+        <div class="chat-message me hidden">
+          You deserve to be reminded that you're doing enough.
+          That you're worth being proud of.
+          That you don't always have to be strong.
+        </div>
+
+        <div class="chat-message me hidden">
+          And honestly...
+        </div>
+
+        <div class="chat-message me hidden special">
+          I wish you could see yourself through my eyes.
+        </div>
+
+        <div class="chat-message me hidden">
+          Because in my eyes, you're incredibly special.
+        </div>
+
+        <div class="chat-message me hidden">
+          You're not perfect because you never make mistakes.
+          You're perfect because you're <strong>you</strong>.
+        </div>
+
+        <div class="chat-message me hidden">
+          Every little thing that makes you who you are...
+          somehow became something I adore.
+        </div>
+
+        <div class="chat-message me hidden">
+          And somewhere between all our conversations, all the special
+          moments, and simply getting to know you...
+        </div>
+
+        <div class="chat-message me hidden">
+          you became someone my heart started choosing without me
+          even realising it.
+        </div>
+
+        <div class="chat-message me hidden final">
+          So if you ever wonder whether you're loved, appreciated,
+          or special...
+          <br><br>
+          <strong>Please remember that you are.</strong>
+          <br><br>
+          At least to me, you always will be. 💜
+        </div>
+
+        <div class="seen hidden">
+          Seen · just now
+        </div>
+
+      </div>
+
+      <div class="signature">
+        We have a lifetime to fall in love with each other, over and over again.
+      </div>
+
+      <div class="forever">
+        ♡ made with a little baby & a lot of love
+      </div>
+
+      <button class="next-btn" id="nextBtn" onclick="showLifeSlide()">
+        OUR CUTE LIFE LIST ♡
+      </button>
+
+    </div>
+
+    </section>
+
+    <!-- LIFE TOGETHER SLIDE -->
+    <div class="life-slide" id="lifeSlide">
+
+      <button class="back-btn" onclick="backToMessage()">
+        ← back
+      </button>
+
+      <div class="life-header">
+
+        <div class="life-kicker">
+          our special future
+        </div>
+
+        <div class="life-title">
+          Things I want to do<br>
+          <span>with you.</span>
+        </div>
+
+        <p class="life-subtitle">
+          Not just dates. Not just places.<br>
+          A whole life full of special memories with you. 💜
+        </p>
+
+      </div>
+
+
+      <div class="life-list">
+
+
+        <!-- EARLY RELATIONSHIP -->
+        <div class="life-section">
+
+          <div class="life-section-title">
+            🌷 Early Relationship
+          </div>
+
+          <div class="life-items">
+
+            <div class="life-item">☕ First cafe date</div>
+            <div class="life-item">🍿 First movie date</div>
+            <div class="life-item">🍜 First fancy makan date</div>
+            <div class="life-item">🧋 First zus date</div>
+            <div class="life-item">🍦 First dessert date</div>
+            <div class="life-item">🌙 First supper date</div>
+            <div class="life-item">🍛 First mamak date</div>
+            <div class="life-item">🌧️ First rainy-day date</div>
+            <div class="life-item">🚶 First gym together</div>
+            <div class="life-item">🌅 First sunset together</div>
+            <div class="life-item">📸 First photo together</div>
+            <div class="life-item">🎁 First small gift exchange</div>
+            <div class="life-item">💌 First handwritten letter</div>
+            <div class="life-item">🎂 First birthday celebration together</div>
+
+          </div>
+
+        </div>
+
+
+        <!-- SIMPLE BUT SPECIAL -->
+        <div class="life-section">
+
+          <div class="life-section-title">
+            ✨ Simple but Special
+          </div>
+
+          <div class="life-items">
+
+            <div class="life-item">🎬 Watch a movie at the cinema</div>
+            <div class="life-item">🍿 Movie marathon at home</div>
+            <div class="life-item">☕ Cafe hopping</div>
+            <div class="life-item">🛍️ Mall date</div>
+            <div class="life-item">📚 Bookstore date</div>
+            <div class="life-item">🎮 Arcade date</div>
+            <div class="life-item">🎳 Bowling date</div>
+            <div class="life-item">🎤 Karaoke date</div>
+            <div class="life-item">🏸 Badminton date</div>
+            <div class="life-item">🧩 Board-game date</div>
+            <div class="life-item">🛒 Grocery/snack shopping date</div>
+            <div class="life-item">🌳 Park picnic</div>
+            <div class="life-item">🌸 Flower-shopping date</div>
+            <div class="life-item">📷 Take photobooth pictures</div>
+            <div class="life-item">🧸 Go to an arcade/claw-machine place</div>
+            <div class="life-item">🍰 Try 3 different dessert shops</div>
+            <div class="life-item">🍜 Food-hunting around town</div>
+            <div class="life-item">🌃 Explore a new part of the city</div>
+
+          </div>
+
+        </div>
+
+
+        <!-- FIRST BIGGER MILESTONES -->
+        <div class="life-section">
+
+          <div class="life-section-title">
+            ✈️ First Bigger Milestones
+          </div>
+
+          <div class="life-items">
+
+            <div class="life-item">🚗 First road trip together</div>
+            <div class="life-item">✈️ First flight together</div>
+            <div class="life-item">🏝️ First beach vacation</div>
+            <div class="life-item">🏖️ First island trip</div>
+            <div class="life-item">🌴 First weekend getaway</div>
+            <div class="life-item">🎵 First concert</div>
+            <div class="life-item">🎪 First festival</div>
+            <div class="life-item">🌙 First Ramadan together</div>
+            <div class="life-item">🍽️ First buka puasa together</div>
+            <div class="life-item">🕌 First Raya together</div>
+            <div class="life-item">👗 First matching Raya outfit</div>
+            <div class="life-item">👨‍👩‍👧 First meeting each other's family</div>
+            <div class="life-item">🏡 First balik kampung together</div>
+            <div class="life-item">🌏 First overseas trip together</div>
+
+          </div>
+
+        </div>
+
+
+        <!-- MARRIAGE -->
+        <div class="life-section">
+
+          <div class="life-section-title">
+            💍 Marriage
+          </div>
+
+          <div class="life-items">
+
+            <div class="life-item">💒 Our wedding ceremony</div>
+            <div class="life-item">👰 Traditional wedding photoshoot</div>
+            <div class="life-item">🤵 First wedding anniversary</div>
+            <div class="life-item">📸 Anniversary photoshoot in traditional outfits</div>
+            <div class="life-item">👗 Annual Raya couple photoshoot</div>
+            <div class="life-item">🌹 Anniversary dinner</div>
+            <div class="life-item">🏨 Anniversary staycation</div>
+            <div class="life-item">✈️ Anniversary trip within Malaysia</div>
+            <div class="life-item">✈️ Anniversary in Singapore</div>
+            <div class="life-item">✈️ Anniversary in Thailand</div>
+            <div class="life-item">✈️ Anniversary in Indonesia</div>
+            <div class="life-item">✈️ Anniversary in Vietnam</div>
+            <div class="life-item">✈️ Anniversary in Japan</div>
+            <div class="life-item">✈️ Anniversary in South Korea</div>
+            <div class="life-item">🏞️ Anniversary in Sabah or Sarawak</div>
+            <div class="life-item">💌 Write a yearly marriage letter</div> 
+            <div class="life-item">🏨 Revisit your honeymoon hotel</div>
+            <div class="life-item">✈️ Revisit your honeymoon destination</div>
+            <div class="life-item">🍽️ Revisit your first married-couple dinner</div>
+            <div class="life-item">🥹 Recreate your wedding photos 5 years later</div>
+            <div class="life-item">👵🏻👴🏻 Recreate them again at 25 years</div>
+            <div class="life-item">💕 Celebrate your 10th anniversary with both families</div>
+            <div class="life-item">💎 Celebrate your 25th anniversary</div>
+            <div class="life-item">🥇 Celebrate your 50th wedding anniversary</div>
+
+          </div>
+
+        </div>
+
+
+        <!-- FAMILY YEARS -->
+        <div class="life-section">
+
+          <div class="life-section-title">
+            👶🏻 Family Years
+          </div>
+
+          <div class="life-items">
+
+            <div class="life-item">👶 First pregnancy announcement to family</div>
+            <div class="life-item">🍼 First baby-shopping trip</div>
+            <div class="life-item">🏠 Prepare the baby's room together</div>
+            <div class="life-item">👶 First family photo</div>
+            <div class="life-item">📸 Annual family photoshoot</div>
+            <div class="life-item">🌙 First Ramadan as parents</div>
+            <div class="life-item">🕌 First Raya as parents</div>
+            <div class="life-item">👗 First matching family Raya outfits</div>
+            <div class="life-item">🏡 First Raya balik kampung as a family</div>
+            <div class="life-item">🚗 First family road trip</div>
+            <div class="life-item">✈️ First family flight</div>
+            <div class="life-item">🏝️ First family beach vacation</div>
+            <div class="life-item">🏨 First family hotel stay</div>
+            <div class="life-item">🎢 First Legoland/Sunway Lagoon theme-park trip</div>
+            <div class="life-item">🐠 First aquarium trip with the kids</div>
+            <div class="life-item">🦁 First zoo trip</div>
+            <div class="life-item">🌺 First garden family trip</div>
+            <div class="life-item">🍜 First family makan-makan night</div>
+            <div class="life-item">🍦 First ice-cream outing</div>
+            <div class="life-item">🎂 First birthday celebration</div>
+            <div class="life-item">🎁 First birthday surprise</div>
+            <div class="life-item">🎓 First school day</div>
+            <div class="life-item">📚 First school holiday trip</div>
+            <div class="life-item">🏸 First family badminton session</div>
+            <div class="life-item">⚽ First family sports day</div>
+            <div class="life-item">🧺 First family picnic</div>
+            <div class="life-item">🏕️ First family camping trip</div>
+            <div class="life-item">🎆 First fireworks together as a family</div>
+
+          </div>
+
+        </div>
+
+
+        <!-- BALIK KAMPUNG -->
+        <div class="life-section">
+
+          <div class="life-section-title">
+            🏘️ Balik Kampung & Family Traditions
+          </div>
+
+          <div class="life-items">
+
+            <div class="life-item">🚗 Annual balik kampung trip</div>
+            <div class="life-item">🌾 Stay at each other's kampung</div>
+            <div class="life-item">🍚 Cook with grandparents</div>
+            <div class="life-item">👵🏻 Learn a family recipe from nenek</div>
+            <div class="life-item">👴🏻 Hear your hubby's childhood stories from their parents</div>
+            <div class="life-item">🏠 Visit their childhood home</div>
+            <div class="life-item">📸 Recreate their childhood photo</div>
+            <div class="life-item">🍉 Family durian feast</div>
+            <div class="life-item">🍊 Family fruit-picking day</div>
+            <div class="life-item">🔥 Kampung BBQ</div>
+            <div class="life-item">🍢 Satay night with family</div>
+            <div class="life-item">🥥 Make traditional kuih together</div>
+            <div class="life-item">🍚 Make ketupat together</div>
+            <div class="life-item">🥘 Make nasi goreng together</div>
+            <div class="life-item">🍪 Make Raya cookies with the family</div>
+            <div class="life-item">🕌 Go to Raya prayers together</div>
+            <div class="life-item">🤝 Visit relatives together</div>
+            <div class="life-item">🎁 Bring balik-kampung gifts for the family</div>
+            <div class="life-item">📷 Take a huge family photo every year</div>
+
+          </div>
+
+        </div>
+      </div>
+
+
+      <div class="life-footer">
+        ♡ one day, we'll look back and realise we really did all of this.
+      </div>
+
+    </div>
+  
+</div>
+
+<script>
+let pin="";
+const correct="8929";
+
+function press(n){
+  if(pin.length<4){ pin+=n; updateDots(); }
+  if(pin.length===4) setTimeout(unlock,180);
+}
+function clearPin(){ pin=""; updateDots(); document.getElementById("error").textContent=""; }
+function updateDots(){
+  [...document.querySelectorAll(".dot")].forEach((d,i)=>d.classList.toggle("on",i<pin.length));
+}
+function startMessages(){
+
+  const messages = [...document.querySelectorAll(".chat-message")];
+  const typing = document.getElementById("typing");
+  const seen = document.querySelector(".seen");
+  const nextBtn = document.getElementById("nextBtn");
+  const box = document.getElementById("chatBox");
+
+  let i = 0;
+
+  function sendNext(){
+
+    if(i >= messages.length){
+
+      typing.style.display = "none";
+
+      setTimeout(() => {
+        seen.classList.remove("hidden");
+
+        setTimeout(() => {
+          nextBtn.classList.add("show");
+        }, 500);
+
+      }, 300);
+
+      return;
+    }
+
+    typing.style.display = "flex";
+
+    setTimeout(() => {
+
+      typing.style.display = "none";
+
+      messages[i].classList.remove("hidden");
+
+      box.scrollTo({
+        top: box.scrollHeight,
+        behavior: "smooth"
+      });
+
+      i++;
+
+      setTimeout(sendNext,1100);
+
+    },900);
+
+  }
+
+  sendNext();
+}
+function showLifeSlide(){
+
+  const romance = document.getElementById("romance");
+  const lifeSlide = document.getElementById("lifeSlide");
+
+  romance.classList.remove("show");
+  romance.style.display = "none";
+
+  lifeSlide.classList.add("show");
+
+}
+
+
+function backToMessage(){
+
+  const romance = document.getElementById("romance");
+  const lifeSlide = document.getElementById("lifeSlide");
+
+  lifeSlide.classList.remove("show");
+  lifeSlide.style.display = "none";
+
+  romance.style.display = "flex";
+  romance.classList.add("show");
+
+}
+function unlock(){
+  if(pin===correct){
+    document.getElementById("login").style.display="none";
+    document.getElementById("romance").classList.add("show");
+
+    hearts();
+    startMessages();
+
+  }else if(pin.length){
+    document.getElementById("error").textContent="Hmm… that isn't the secret password 💔";
+    setTimeout(clearPin,650);
+  }
+}
+function lock(){
+  document.getElementById("romance").classList.remove("show");
+  document.getElementById("login").style.display="flex";
+  clearPin();
+}
+function hearts(){
+  const symbols=["💜","♡","✦","💗","✧"];
+  for(let i=0;i<18;i++){
+    const el=document.createElement("div");
+    el.className="burst";
+    el.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+    el.style.left=(10+Math.random()*80)+"vw";
+    el.style.top=(55+Math.random()*30)+"vh";
+    el.style.animationDelay=(Math.random()*.9)+"s";
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),2600);
+  }
+}
+function tick(){
+  const d=new Date();
+  document.getElementById("clock").textContent=d.toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"});
+}
+tick(); setInterval(tick,1000);
+document.addEventListener("keydown",e=>{
+  if(e.key>="0"&&e.key<="9") press(e.key);
+  if(e.key==="Backspace") clearPin();
+  if(e.key==="Enter") unlock();
+});
+</script>
+</body>
+</html>
