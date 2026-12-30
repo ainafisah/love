@@ -1,0 +1,705 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f8eafa">
+
+    <title>A Little Confession 💗</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --purple: #9873c9;
+            --deep-purple: #7046a5;
+            --pink: #f2a6ca;
+            --light-pink: #ffe4f0;
+            --lavender: #eee5fa;
+            --text: #584365;
+            --muted: #95849f;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: 'DM Sans', sans-serif;
+            background:
+                radial-gradient(circle at 15% 15%, #f9d9eb, transparent 35%),
+                radial-gradient(circle at 85% 85%, #d9c8f5, transparent 35%),
+                linear-gradient(135deg, #fdf2fa, #eee5ff);
+            color: var(--text);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            padding: 35px 16px;
+            position: relative;
+        }
+
+        /* Floating hearts */
+
+        .hearts-container {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .floating-heart {
+            position: absolute;
+            bottom: -40px;
+            animation: floatUp linear infinite;
+            opacity: 0;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+
+            15% {
+                opacity: .65;
+            }
+
+            85% {
+                opacity: .65;
+            }
+
+            100% {
+                transform: translateY(-110vh) rotate(35deg);
+                opacity: 0;
+            }
+        }
+
+        /* Main layout */
+
+        .main-container {
+            width: 100%;
+            max-width: 680px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, .78);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, .9);
+            border-radius: 28px;
+            padding: 55px 60px;
+            text-align: center;
+            box-shadow: 0 25px 70px rgba(115, 77, 145, .12);
+            animation: appear .7s ease;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Typography */
+
+        .top-label {
+            color: var(--purple);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(32px, 6vw, 43px);
+            font-weight: 600;
+            color: #684c80;
+            line-height: 1.3;
+            margin-bottom: 18px;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.9;
+            max-width: 390px;
+            margin: 0 auto 30px;
+        }
+
+        .big-heart {
+            font-size: 75px;
+            margin-bottom: 15px;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+
+            15% {
+                transform: scale(1.13);
+            }
+
+            30% {
+                transform: scale(1);
+            }
+
+            45% {
+                transform: scale(1.09);
+            }
+        }
+
+        /* Buttons */
+
+        button {
+            border: none;
+            cursor: pointer;
+            font-family: 'DM Sans', sans-serif;
+            transition: .3s ease;
+        }
+
+        .main-btn {
+            padding: 16px 30px;
+            border-radius: 50px;
+            background: linear-gradient(120deg, #9873c9, #df91bc);
+            color: white;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: .5px;
+            box-shadow: 0 8px 22px rgba(161, 110, 191, .25);
+        }
+
+        .main-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 28px rgba(161, 110, 191, .35);
+        }
+
+        .small-note {
+            color: #b19dbb;
+            font-size: 11px;
+            margin-top: 25px;
+        }
+
+        /* Confession letter */
+
+        .love-icon {
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .letter {
+            text-align: left;
+            background: rgba(249, 239, 252, .75);
+            border: 1px solid #f0e4f6;
+            border-radius: 18px;
+            padding: 25px;
+            margin: 25px 0 30px;
+            font-size: 13px;
+            line-height: 2;
+            color: #786580;
+        }
+
+        .letter p {
+            margin-bottom: 15px;
+        }
+
+        .letter p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            color: #b36eaa;
+            font-weight: 700;
+        }
+
+        .final-message {
+            text-align: center;
+            color: #9566ad;
+            margin-top: 22px;
+            font-family: 'Playfair Display', serif;
+            font-size: 17px;
+        }
+
+        .final-message strong {
+            font-size: 21px;
+            color: #d77eae;
+        }
+
+        /* Question section */
+
+        .button-group {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 35px;
+        }
+
+        .yes-btn,
+        .no-btn {
+            padding: 15px 35px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .yes-btn {
+            color: white;
+            background: linear-gradient(120deg, #a17bd0, #e995c0);
+            box-shadow: 0 8px 20px rgba(170, 111, 184, .2);
+        }
+
+        .yes-btn:hover {
+            transform: scale(1.08);
+        }
+
+        .no-btn {
+            background: #f2eaf6;
+            color: #947ba2;
+            border: 1px solid #e8d9ef;
+        }
+
+        /* Result section */
+
+        .celebration {
+            font-size: 85px;
+            margin-bottom: 15px;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        .result-text {
+            color: #d47ba9;
+            font-weight: 700;
+            font-size: 14px;
+            margin: 20px 0;
+            letter-spacing: 1px;
+        }
+
+        .love-letter {
+            background: linear-gradient(135deg, #fbedf7, #f0e8fc);
+            padding: 28px;
+            border-radius: 20px;
+            color: #796286;
+            font-size: 13px;
+            line-height: 2;
+            margin: 25px 0;
+        }
+
+        .love-letter strong {
+            color: #bb78ad;
+            font-size: 16px;
+        }
+
+        .ending {
+            color: #b08abf;
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 15px;
+            margin-top: 25px;
+        }
+
+        /* Footer */
+
+        footer {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            font-size: 11px;
+            color: #a48fb1;
+            margin-top: 25px;
+        }
+
+        /* Mobile responsive */
+
+        @media (max-width: 600px) {
+
+            body {
+                padding: 20px 14px;
+            }
+
+            .card {
+                padding: 40px 23px;
+                border-radius: 23px;
+            }
+
+            .letter {
+                padding: 19px;
+                font-size: 12px;
+            }
+
+            .button-group {
+                gap: 10px;
+            }
+
+            .yes-btn,
+            .no-btn {
+                padding: 14px 25px;
+            }
+
+            .big-heart {
+                font-size: 65px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                scroll-behavior: auto !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="hearts-container" id="hearts"></div>
+
+    <main class="main-container">
+
+        <!-- Welcome Screen -->
+
+        <section class="card welcome-screen" id="welcome">
+
+            <div class="top-label">A LITTLE SOMETHING FOR YOU ♡</div>
+
+            <div class="big-heart">💗</div>
+
+            <h1>Hey, you!</h1>
+
+            <p class="subtitle">
+                There's something I've been wanting to tell you...
+                and I think it's finally time.
+            </p>
+
+            <button class="main-btn" onclick="openConfession()">
+                Open My Heart 💌
+            </button>
+
+            <p class="small-note">
+                Psst... this is just between us okay? ♡
+            </p>
+
+        </section>
+
+
+        <!-- Confession Screen -->
+
+        <section class="card confession-screen hidden" id="confession">
+
+            <div class="top-label">FROM MY HEART TO YOU ♡</div>
+
+            <div class="love-icon">🌷</div>
+
+            <h1>So... here's the thing.</h1>
+
+            <div class="letter">
+
+                <p>Hi you,</p>
+
+                <p>
+                    Honestly, I don't really know how to start this.
+                    Rasa macam nervous pula nak cakap, haha.
+                </p>
+
+                <p>
+                    But I just want you to know that
+                    <span class="highlight">
+                        I really enjoy having you in my life.
+                    </span>
+                </p>
+
+                <p>
+                    Every time we talk, somehow my day jadi better.
+                    Even benda kecil yang you buat pun boleh buat I smile
+                    without you knowing.
+                </p>
+
+                <p>
+                    I don't know bila exactly I started feeling this way,
+                    but somewhere along the way, you became someone special
+                    to me.
+                </p>
+
+                <p>
+                    I suka your presence, your personality,
+                    and the way you make ordinary moments feel special.
+                </p>
+
+                <p>
+                    I bukan nak rush anything.
+                    Tak expect you to feel the same way pun.
+                    I just don't want to keep this feeling to myself anymore.
+                </p>
+
+                <p class="final-message">
+                    Because the truth is...
+                    <br>
+                    <strong>
+                        I think I have a little crush on you. 💗
+                    </strong>
+                </p>
+
+                <p>That's all. Thank you for being you. ♡</p>
+
+            </div>
+
+            <button class="main-btn" onclick="openQuestion()">
+                There's One More Thing... 💕
+            </button>
+
+        </section>
+
+
+        <!-- Question Screen -->
+
+        <section class="card question-screen hidden" id="question">
+
+            <div class="big-heart">💘</div>
+
+            <div class="top-label">JUST ONE QUESTION</div>
+
+            <h1>Do you like me too?</h1>
+
+            <p class="subtitle">
+                No pressure okay. Hehe.
+                Just asking sebab curious sikit. 🥺
+            </p>
+
+            <div class="button-group">
+
+                <button class="yes-btn" onclick="sayYes()">
+                    YES! 💗
+                </button>
+
+                <button class="no-btn" id="noBtn" onclick="sayNo()">
+                    No 😭
+                </button>
+
+            </div>
+
+            <p class="small-note" id="noMessage">
+                Choose honestly okay... 👀
+            </p>
+
+        </section>
+
+
+        <!-- Yes Screen -->
+
+        <section class="card result-screen hidden" id="result">
+
+            <div class="celebration">💖</div>
+
+            <div class="top-label">HAPPIEST MOMENT EVER</div>
+
+            <h1>WAIT... REALLY?!</h1>
+
+            <p class="result-text">
+                YOU JUST MADE ME SO HAPPY!! 🥹💕
+            </p>
+
+            <div class="love-letter">
+
+                Hehe, I don't even know what to say.
+
+                <br><br>
+
+                Thank you for making my heart happy.
+                Let's take things slowly, get to know each other better,
+                and see where this little story takes us.
+
+                <br><br>
+
+                One thing for sure...
+
+                <br>
+
+                <strong>I'm really glad it's you. ♡</strong>
+
+            </div>
+
+            <div class="ending">
+                Made with love, just for you 💗
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        A little confession, a lot of feelings. ♡
+    </footer>
+
+
+    <script>
+
+        // Floating hearts animation
+
+        const heartsContainer = document.getElementById("hearts");
+
+        const heartSymbols = ["♡", "♥", "💗", "💕", "✧"];
+
+        function createHeart() {
+
+            const heart = document.createElement("span");
+
+            heart.classList.add("floating-heart");
+
+            heart.textContent =
+                heartSymbols[
+                    Math.floor(Math.random() * heartSymbols.length)
+                ];
+
+            heart.style.left = Math.random() * 100 + "%";
+
+            heart.style.fontSize =
+                (12 + Math.random() * 20) + "px";
+
+            heart.style.animationDuration =
+                (8 + Math.random() * 10) + "s";
+
+            heart.style.animationDelay =
+                Math.random() * 3 + "s";
+
+            heartsContainer.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 20000);
+
+        }
+
+        // Create floating hearts continuously
+
+        setInterval(createHeart, 600);
+
+
+        // Switch screens
+
+        function showScreen(screenId) {
+
+            document.querySelectorAll(".card").forEach(card => {
+                card.classList.add("hidden");
+            });
+
+            const screen = document.getElementById(screenId);
+
+            screen.classList.remove("hidden");
+
+            screen.style.animation = "none";
+
+            void screen.offsetWidth;
+
+            screen.style.animation = "appear .7s ease";
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+
+        }
+
+
+        // Open confession
+
+        function openConfession() {
+            showScreen("confession");
+        }
+
+
+        // Open question
+
+        function openQuestion() {
+            showScreen("question");
+        }
+
+
+        // No button interaction
+
+        let noClicks = 0;
+
+        const noMessages = [
+            "Are you sure? 🥺",
+            "Think again lah... 😭",
+            "Alaaa, bagi chance please? 💗",
+            "My heart is crying now HAHA 😭",
+            "Okay okay, I won't disturb you... 🥹"
+        ];
+
+        function sayNo() {
+
+            const message = document.getElementById("noMessage");
+
+            message.textContent =
+                noMessages[
+                    Math.min(noClicks, noMessages.length - 1)
+                ];
+
+            noClicks++;
+
+            const noBtn = document.getElementById("noBtn");
+
+            if (noClicks >= 3) {
+
+                noBtn.style.transform =
+                    `translate(
+                        ${Math.random() * 30 - 15}px,
+                        ${Math.random() * 30 - 15}px
+                    )`;
+
+            }
+
+        }
+
+
+        // Yes button interaction
+
+        function sayYes() {
+
+            showScreen("result");
+
+            // Celebration hearts
+
+            for (let i = 0; i < 35; i++) {
+
+                setTimeout(createHeart, i * 100);
+
+            }
+
+        }
+
+        // Initial floating hearts
+
+        for (let i = 0; i < 8; i++) {
+            setTimeout(createHeart, i * 300);
+        }
+
+    </script>
+
+</body>
+</html>
